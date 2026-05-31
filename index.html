@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>C2-MLL-E v5 — Chapter 2 Moral Lens Lab</title>
+<style>
+:root{--bg:#f8fafc;--ink:#102033;--muted:#536173;--card:#fff;--line:#dbe3ea;--blue:#2563eb;--teal:#0f766e;--amber:#b45309;--green:#15803d;--rose:#be123c;--shadow:0 12px 36px rgba(15,23,42,.12);--r:18px}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55} .wrap{max-width:1180px;margin:0 auto;padding:24px} header{background:linear-gradient(135deg,#102033,#1f4b68);color:white;padding:34px;border-radius:0 0 26px 26px;box-shadow:var(--shadow)} h1{margin:0;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05} h2{font-size:1.45rem;margin:0 0 12px} h3{margin:0 0 8px} p{margin:0 0 12px} .sub{color:#dbeafe;margin-top:10px;max-width:900px} .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:18px 0;box-shadow:var(--shadow)} .notice{border-left:5px solid var(--teal);background:#ecfeff;padding:14px;border-radius:14px;margin-top:18px;color:#134e4a} .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0} .tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700} .tab.active{background:var(--blue);color:white;border-color:var(--blue)} .section{display:none} .section.active{display:block} label{display:block;font-weight:700;margin:14px 0 6px} input[type=text], textarea, select{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:10px;font:inherit;background:white} textarea{min-height:90px;resize:vertical} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px} .small{font-size:.92rem;color:var(--muted)} .btn{border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer;background:var(--blue);color:white;margin:6px 6px 6px 0} .btn.secondary{background:#475569} .btn.danger{background:var(--rose)} .btn.green{background:var(--green)} .pillrow{display:flex;flex-wrap:wrap;gap:8px} .pill{border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:9px 12px;cursor:pointer} .pill.active{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8;font-weight:800} .rangebox{display:flex;align-items:center;gap:12px} input[type=range]{width:100%} .score{font-size:1.1rem;font-weight:900;color:#0f766e} .visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px} .vcard img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:pointer;background:#f1f5f9} .summary{white-space:pre-wrap;background:#0f172a;color:#e5e7eb;padding:16px;border-radius:16px;min-height:180px} .modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:99;align-items:center;justify-content:center;padding:20px} .modal.open{display:flex} .modal img{max-width:96vw;max-height:86vh;border-radius:12px;background:white} .modalTitle{color:white;position:fixed;top:16px;left:24px;font-weight:900} .close{position:fixed;top:16px;right:24px;background:white;color:#0f172a;border:0;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer} @media print{.tabs,.btn,.visuals,.modal{display:none!important} header{box-shadow:none;color:#000;background:#fff} .section{display:block} .card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Chapter 2 Moral Lens Lab</h1><p class="sub">A private reflection tool for reading your moral lens, practicing SAGE Seeing, and preparing notes you may choose to carry forward. Fall 2026 standard edition: C2-MLL-E v5 with asset-folder visuals and private Navigator import export.</p><div class="notice"><strong>Your work stays with you.</strong> This page does not upload, grade, or store your responses. You may print, copy, revise, clear, or export your notes if you choose. Share only what you decide is appropriate for your course context. You may download a private Navigator import file if you want to carry selected notes forward; nothing is sent automatically.</div></div></header>
+<main class="wrap">
+<div class="card"><h2>How this fits the course</h2><p>These workbook apps are your private thinking space for each chapter. The Navigator is a longer-term journal that can connect your thinking across the whole course. The export button creates a private file you may choose to bring into the Navigator whenever you are ready; nothing is sent automatically.</p><p class="small"><strong>Fall 2026 standard:</strong> This version uses the EBB Digital Ecosystem Schema v1.1. The app supports summary generation, printing, copying, clearing, and downloading a student-controlled Navigator import file.</p></div>
+<div class="tabs" id="tabs">
+<button class="tab active" data-target="orient">1. Orient</button><button class="tab" data-target="foundations">2. Foundations</button><button class="tab" data-target="profile">3. PRF Profile</button><button class="tab" data-target="fieldscan">4. Field Scan</button><button class="tab" data-target="gap">5. Gap & Threads</button><button class="tab" data-target="visuals">6. Visual Guide</button><button class="tab" data-target="summary">7. Summary</button>
+</div>
+<section id="orient" class="section active"><div class="card"><h2>1. Orientation: The Eye Cannot See Itself</h2><p>Chapter 2 begins with a simple problem: your moral lens shapes what you notice first, but the lens itself can be difficult to see directly.</p><label>When you face an ethical situation, what do you usually notice first?</label><select data-field="first_notice"><option value="">Choose one starting tendency...</option><option>Harm, suffering, or vulnerability</option><option>Fairness, reciprocity, or unequal treatment</option><option>Loyalty, betrayal, or belonging</option><option>Authority, order, or legitimate process</option><option>Dignity, purity, or degradation</option><option>Context, complexity, or systemic pressure</option></select><label>Name one recent situation that produced a strong first reaction.</label><textarea data-field="recent_first_reaction" placeholder="Briefly describe the situation and your first reaction."></textarea><p class="small">Your first response is not your final conclusion. It is a starting field of salience.</p></div><div class="card"><h2>Fire and Ice: Formation Rather Than Performance</h2><p>Reflection can become performance when it only produces words that sound thoughtful. Formation begins when reflection changes what you can notice.</p><label>What would count as genuine “fire” in your work with this chapter?</label><textarea data-field="formation_fire"></textarea></div></section>
+<section id="foundations" class="section"><div class="card"><h2>2. Five Moral Foundations Explorer</h2><p>Select a foundation that often shapes your first moral attention. Then describe what it helps you notice and what it might make easier to miss.</p><div class="pillrow" id="foundationPills"><button class="pill" data-foundation="Care / Harm">Care / Harm</button><button class="pill" data-foundation="Fairness / Reciprocity">Fairness / Reciprocity</button><button class="pill" data-foundation="Loyalty / Betrayal">Loyalty / Betrayal</button><button class="pill" data-foundation="Authority / Subversion">Authority / Subversion</button><button class="pill" data-foundation="Sanctity / Degradation">Sanctity / Degradation</button></div><input type="hidden" data-field="selected_foundation" id="selectedFoundation"/><label>What does this foundation help you notice?</label><textarea data-field="foundation_notices"></textarea><label>What might this foundation make easier to miss?</label><textarea data-field="foundation_misses"></textarea></div><div class="card"><h2>Assembly History Builder</h2><p>Your moral lens is assembled through biology, family, culture, institutions, worldview, encounters, and reflection.</p><label>Two influences that shaped what you notice first:</label><textarea data-field="assembly_two_influences"></textarea><div class="grid"><div><label>Family or caregiver influence</label><textarea data-field="assembly_family"></textarea></div><div><label>Culture or community influence</label><textarea data-field="assembly_culture"></textarea></div><div><label>School/work institutions</label><textarea data-field="assembly_institutions"></textarea></div><div><label>Worldview, philosophy, or faith tradition</label><textarea data-field="assembly_worldview"></textarea></div></div></div></section>
+<section id="profile" class="section"><div class="card"><h2>3. Reading a PRF-Style Profile</h2><p>A profile is a starting hypothesis, not a verdict. Use it to ask what fits, what misses, and what surprises you.</p><div class="grid"><div><label>Highest or most vivid lens</label><input type="text" data-field="profile_highest"></div><div><label>Lowest or least spontaneous lens</label><input type="text" data-field="profile_lowest"></div></div><label>One thing that fits:</label><textarea data-field="profile_fits"></textarea><label>One thing that does not fit:</label><textarea data-field="profile_misses"></textarea><label>One thing that surprises me:</label><textarea data-field="profile_surprise"></textarea></div><div class="card"><h2>SAGE Seeing</h2><p>SAGE begins by learning to see both situations and structures.</p><label>Situational seeing: What is happening here and who is affected?</label><textarea data-field="sage_situational"></textarea><label>Structural seeing: What does the field reward, punish, permit, or suppress?</label><textarea data-field="sage_structural"></textarea><label>What do I need to see more clearly?</label><textarea data-field="sage_needed"></textarea></div></section>
+<section id="fieldscan" class="section"><div class="card"><h2>4. Field Scan Workspace</h2><p>Choose one institutional or social field: class, workplace, family system, team, church, online community, public agency, or another setting.</p><label>Field scanned</label><input type="text" data-field="field_name"><div class="grid"><div><label>Formal rewards</label><textarea data-field="field_formal_rewards"></textarea></div><div><label>Informal rewards</label><textarea data-field="field_informal_rewards"></textarea></div><div><label>Costs or punishments</label><textarea data-field="field_costs"></textarea></div><div><label>Where effort goes</label><textarea data-field="field_effort"></textarea></div><div><label>Structural constraints</label><textarea data-field="field_constraints"></textarea></div><div><label>Moral signal easiest to miss</label><textarea data-field="field_missed_signal"></textarea></div></div></div></section>
+<section id="gap" class="section"><div class="card"><h2>5. Suppression Gap Estimator</h2><p>The suppression gap is the distance between the capacity you could offer under supportive conditions and what the field actually permits you to express.</p><label>Raw capacity under supportive conditions: <span id="rawLabel">70</span>/100</label><div class="rangebox"><input type="range" min="0" max="100" value="70" id="rawCapacity" data-field="raw_capacity"></div><label>Permitted expression in this field: <span id="permLabel">45</span>/100</label><div class="rangebox"><input type="range" min="0" max="100" value="45" id="permittedExpression" data-field="permitted_expression"></div><p class="score" id="gapResult">Suppression Gap: 25</p><label>What structural condition helps produce this gap?</label><textarea data-field="gap_structural_cause"></textarea><label>What repair change would close the gap meaningfully?</label><textarea data-field="gap_repair"></textarea></div><div class="card"><h2>BioBond Sources and Living Threads</h2><label>BioBond sources: Who or what sustains your capacity to act from your values under pressure?</label><textarea data-field="biobond_sources"></textarea><label>Living Thread: What concern, commitment, fear, or aspiration will you carry forward?</label><textarea data-field="living_thread"></textarea><label>Symmetry of unchosen context: How does it change disagreement to remember that other PRFs are also assembled from conditions not fully chosen?</label><textarea data-field="symmetry_reflection"></textarea></div></section>
+<section id="visuals" class="section"><div class="card"><h2>6. Visual Companion</h2><p>These updated images from the revised Chapter 2 slide deck are included as optional conceptual anchors. Click any image to enlarge it.</p><div class="visuals" id="visualGrid"></div></div></section>
+<section id="summary" class="section"><div class="card"><h2>7. Student-Controlled Reflection Summary</h2><p>Generate a summary of your notes. You decide what to print, copy, revise, delete, keep private, share, or carry forward into the Navigator.</p><button class="btn green" id="generateBtn">Generate Reflection Summary</button><button class="btn" id="copyBtn">Copy Summary</button><button class="btn secondary" onclick="window.print()">Print / Save as PDF</button><button class="btn" id="exportBtn">Download Private Navigator Import File</button><button class="btn danger" id="clearBtn">Clear My Responses</button><div class="summary" id="summaryOutput">Click “Generate Reflection Summary” to assemble your notes here.</div></div></section>
+</main>
+<div class="modal" id="modal"><div class="modalTitle" id="modalTitle"></div><button class="close" id="modalClose">Close ×</button><img id="modalImg" alt="expanded slide"></div>
+<script>
+'use strict';
+const visualAssets = [
+  {
+    "src": "assets/ch2-01-reading-your-moral-lens.jpg",
+    "title": "Reading Your Moral Lens",
+    "use": "Use with: Chapter 2 orientation",
+    "prompt": "What does it mean to read the lens through which you already see?"
+  },
+  {
+    "src": "assets/ch2-02-the-problem-of-the-moral-lens.jpg",
+    "title": "The Problem of the Moral Lens",
+    "use": "Use with: Orientation",
+    "prompt": "What can your moral lens reveal clearly, and what might it make hard to see?"
+  },
+  {
+    "src": "assets/ch2-03-the-stakes-of-self-examination-fire-and-ice.jpg",
+    "title": "The Stakes of Self-Examination: Fire and Ice",
+    "use": "Use with: Honest Reflection",
+    "prompt": "What would count as genuine formation rather than polished performance?"
+  },
+  {
+    "src": "assets/ch2-04-the-five-moral-foundations.jpg",
+    "title": "The Five Moral Foundations",
+    "use": "Use with: Foundation Explorer",
+    "prompt": "Which foundation most shapes your first moral attention, and which one needs a prompt?"
+  },
+  {
+    "src": "assets/ch2-05-the-architecture-of-the-prf.jpg",
+    "title": "The Architecture of the PRF",
+    "use": "Use with: PRF Profile Reader",
+    "prompt": "Which parts of your PRF feel inherited, chosen, revised, or still under construction?"
+  },
+  {
+    "src": "assets/ch2-06-the-temporal-coherence-loop.jpg",
+    "title": "The Temporal Coherence Loop",
+    "use": "Use with: BioBond and Living Threads",
+    "prompt": "What helps your memory, attention, anticipation, action, and reflection stay coherent over time?"
+  },
+  {
+    "src": "assets/ch2-07-reading-your-prf-22-dashboard.jpg",
+    "title": "Reading Your PRF-22 Dashboard",
+    "use": "Use with: Profile Reader",
+    "prompt": "What fits, what misses, and what surprises you in a profile reading?"
+  },
+  {
+    "src": "assets/ch2-08-the-seeing-step-two-dimensions-of-moral-sight.jpg",
+    "title": "The Seeing Step: Two Dimensions of Moral Sight",
+    "use": "Use with: SAGE Seeing",
+    "prompt": "How do situational seeing and structural seeing change the ethical problem?"
+  },
+  {
+    "src": "assets/ch2-09-the-field-scan-mapping-the-outer-structure.jpg",
+    "title": "The Field Scan: Mapping the Outer Structure",
+    "use": "Use with: Field Scan Workspace",
+    "prompt": "What does your field reward, punish, make costly, or make easy to miss?"
+  },
+  {
+    "src": "assets/ch2-10-measuring-the-suppression-gap.jpg",
+    "title": "Measuring the Suppression Gap",
+    "use": "Use with: Suppression Gap Estimator",
+    "prompt": "What is the distance between your raw capacity and what the field permits you to express?"
+  },
+  {
+    "src": "assets/ch2-11-sustaining-ethical-capacity.jpg",
+    "title": "Sustaining Ethical Capacity",
+    "use": "Use with: BioBond Sources and Living Threads",
+    "prompt": "Who or what sustains your capacity to act from your values under pressure?"
+  },
+  {
+    "src": "assets/ch2-12-the-ethical-agency-map.jpg",
+    "title": "The Ethical Agency Map",
+    "use": "Use with: Summary and Carry-Forward Reflection",
+    "prompt": "How do PRF, field scan, and ethical agency fit together in your Chapter 2 work?"
+  },
+  {
+    "src": "assets/ch2-13-seeing-as-an-ethical-act.jpg",
+    "title": "Seeing as an Ethical Act",
+    "use": "Use with: Final Reflection",
+    "prompt": "What do you now see differently about ethical attention before action?"
+  }
+];
+function $(sel) { return document.querySelector(sel); }
+function $all(sel) { return Array.from(document.querySelectorAll(sel)); }
+function field(name) { const el = document.querySelector('[data-field="' + name + '"]'); return el ? String(el.value || '').trim() : ''; }
+function setActive(target) { $all('.tab').forEach(b => b.classList.toggle('active', b.dataset.target === target)); $all('.section').forEach(s => s.classList.toggle('active', s.id === target)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function updateGap() { const raw = Number($('#rawCapacity').value || 0); const perm = Number($('#permittedExpression').value || 0); const gap = Math.max(0, raw - perm); $('#rawLabel').textContent = raw; $('#permLabel').textContent = perm; let interp = gap < 15 ? 'Low gap: the field appears to permit much of the capacity you could offer.' : gap < 35 ? 'Moderate gap: some capacity is blocked or redirected by field conditions.' : 'High gap: the field may be suppressing important capacity or moral expression.'; $('#gapResult').textContent = 'Suppression Gap: ' + gap + ' / 100 · ' + interp; }
+function generateSummary() { updateGap(); const gap = Math.max(0, Number(field('raw_capacity') || 70) - Number(field('permitted_expression') || 45)); const lines = [
+'CHAPTER 2 MORAL LENS LAB — PRIVATE REFLECTION SUMMARY','',
+'1. First Field of Salience','What I tend to notice first: ' + (field('first_notice') || '[not answered]'),'Recent first reaction: ' + (field('recent_first_reaction') || '[not answered]'),'Formation rather than performance: ' + (field('formation_fire') || '[not answered]'),'',
+'2. Five Moral Foundations','Selected foundation: ' + (field('selected_foundation') || '[not selected]'),'What it helps me notice: ' + (field('foundation_notices') || '[not answered]'),'What it might make easier to miss: ' + (field('foundation_misses') || '[not answered]'),'',
+'3. Assembly History','Two influences shaping what I notice first: ' + (field('assembly_two_influences') || '[not answered]'),'Family/caregiver influence: ' + (field('assembly_family') || '[not answered]'),'Culture/community influence: ' + (field('assembly_culture') || '[not answered]'),'School/work institutions: ' + (field('assembly_institutions') || '[not answered]'),'Worldview/philosophy: ' + (field('assembly_worldview') || '[not answered]'),'',
+'4. PRF Profile Reading','Highest/most vivid lens: ' + (field('profile_highest') || '[not answered]'),'Lowest/least spontaneous lens: ' + (field('profile_lowest') || '[not answered]'),'One thing that fits: ' + (field('profile_fits') || '[not answered]'),'One thing that does not fit: ' + (field('profile_misses') || '[not answered]'),'One surprise: ' + (field('profile_surprise') || '[not answered]'),'',
+'5. SAGE Seeing','Situational seeing: ' + (field('sage_situational') || '[not answered]'),'Structural seeing: ' + (field('sage_structural') || '[not answered]'),'What I need to see more clearly: ' + (field('sage_needed') || '[not answered]'),'',
+'6. Field Scan','Field scanned: ' + (field('field_name') || '[not answered]'),'Formal rewards: ' + (field('field_formal_rewards') || '[not answered]'),'Informal rewards: ' + (field('field_informal_rewards') || '[not answered]'),'Costs/punishments: ' + (field('field_costs') || '[not answered]'),'Where effort goes: ' + (field('field_effort') || '[not answered]'),'Structural constraints: ' + (field('field_constraints') || '[not answered]'),'Moral signal easiest to miss: ' + (field('field_missed_signal') || '[not answered]'),'',
+'7. Suppression Gap','Raw capacity: ' + (field('raw_capacity') || '70') + ' / 100','Permitted expression: ' + (field('permitted_expression') || '45') + ' / 100','Suppression gap: ' + gap + ' / 100','Structural cause of gap: ' + (field('gap_structural_cause') || '[not answered]'),'One repair change: ' + (field('gap_repair') || '[not answered]'),'',
+'8. BioBond and Living Threads','BioBond sources: ' + (field('biobond_sources') || '[not answered]'),'Living Thread: ' + (field('living_thread') || '[not answered]'),'Symmetry reflection: ' + (field('symmetry_reflection') || '[not answered]'),'',
+'End of student-controlled summary. Share only what you choose.'
+]; $('#summaryOutput').textContent = lines.join('\n'); }
+
+function countWords(text) { return String(text || '').trim().split(/\s+/).filter(Boolean).length; }
+function allFieldEntries() { return $all('[data-field]').map(el => ({ name: el.dataset.field, value: String(el.value || '').trim() })); }
+function makeExportId(sourceApp) {
+  const ts = new Date().toISOString().replace(/[:.]/g, '-');
+  let rand = '';
+  try { rand = crypto.randomUUID(); } catch(e) { rand = Math.random().toString(36).slice(2); }
+  return sourceApp + '-' + ts + '-' + rand;
+}
+function buildNavigatorExport() {
+  updateGap();
+  const now = new Date().toISOString();
+  const raw = Number(field('raw_capacity') || 70);
+  const perm = Number(field('permitted_expression') || 45);
+  const gapScore = Math.max(0, raw - perm);
+  const entries = allFieldEntries();
+  const sectionsWithText = entries.filter(e => e.value.length > 0).length;
+  const totalWords = entries.reduce((sum, e) => sum + countWords(e.value), 0);
+  return {
+    ebb_export_type: 'chapter_workbook',
+    schema_version: '1.1',
+    source_app: 'C2-MLL-E',
+    chapter: '2',
+    chapter_title: 'Reading Your Moral Lens',
+    chapter_entry_key: 'chapter-2-moral-lens',
+    export_id: makeExportId('C2-MLL-E'),
+    created_at: now,
+    updated_at: now,
+    student_control_notice: 'This file was generated locally. The student chooses whether to import, keep, revise, print, copy, or share it.',
+    payload: {
+      prf: {
+        first_salience: field('first_notice'),
+        strong_reaction: field('recent_first_reaction'),
+        formation_reflection: field('formation_fire'),
+        assembly_history: field('assembly_two_influences'),
+        assembly_details: {
+          family: field('assembly_family'),
+          culture: field('assembly_culture'),
+          institutions: field('assembly_institutions'),
+          worldview: field('assembly_worldview')
+        },
+        moral_foundations: {
+          highest: field('selected_foundation'),
+          lowest: field('profile_lowest'),
+          helps_notice: field('foundation_notices'),
+          easier_to_miss: field('foundation_misses'),
+          profile_fit: field('profile_fits'),
+          profile_miss: field('profile_misses'),
+          profile_surprise: field('profile_surprise'),
+          profile_highest: field('profile_highest')
+        }
+      },
+      sage: {
+        see: {
+          situational: field('sage_situational'),
+          structural: field('sage_structural'),
+          missing_information: field('sage_needed')
+        },
+        analyze: {},
+        generate: {},
+        engage: {}
+      },
+      fields: [
+        {
+          name: field('field_name'),
+          formal_rewards: field('field_formal_rewards'),
+          informal_rewards: field('field_informal_rewards'),
+          punishments_costs: field('field_costs'),
+          where_effort_goes: field('field_effort'),
+          structural_constraints: field('field_constraints'),
+          what_field_makes_easy: '',
+          what_field_makes_costly: field('field_costs'),
+          what_field_suppresses: field('field_missed_signal'),
+          suppression_gap: {
+            raw_capacity: String(raw),
+            permitted_expression: String(perm),
+            score: String(gapScore),
+            cause: field('gap_structural_cause'),
+            possible_reduction: field('gap_repair')
+          }
+        }
+      ],
+      threads: [
+        {
+          title: 'Chapter 2 Living Thread',
+          text: field('living_thread'),
+          source_chapter: '2',
+          status: 'active'
+        }
+      ],
+      biobond: {
+        sources: field('biobond_sources'),
+        protective_practices: '',
+        support_conditions: field('gap_repair')
+      },
+      document_capsules: [
+        {
+          title: 'Chapter 2 Moral Lens Observation',
+          source: 'C2-MLL-E Chapter 2 Moral Lens Lab',
+          observation: field('symmetry_reflection'),
+          why_it_matters: 'Reflection on the symmetry of unchosen context and alternate PRFs.',
+          connections: ['PRF', 'Field', 'Thread']
+        }
+      ],
+      reflection_prep: {
+        summary: $('#summaryOutput') ? $('#summaryOutput').textContent : '',
+        carry_forward: field('living_thread'),
+        student_selected_notes: field('symmetry_reflection')
+      },
+      chapter_specific: {
+        app_version: 'C2-MLL-E v5',
+        first_notice: field('first_notice'),
+        selected_foundation: field('selected_foundation'),
+        suppression_gap_interpretation: $('#gapResult') ? $('#gapResult').textContent : ''
+      }
+    },
+    engagement_metadata: {
+      sections_started: entries.filter(e => e.value.length > 0).length,
+      sections_with_text: sectionsWithText,
+      estimated_word_count: totalWords,
+      private_content_included: true,
+      student_generated_export: true
+    }
+  };
+}
+function downloadNavigatorExport() {
+  generateSummary();
+  const data = buildNavigatorExport();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'C2-MLL-E_Navigator_Import_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  alert('Private Navigator import file downloaded. Nothing was uploaded or sent automatically.');
+}
+
+async function copySummary() { generateSummary(); const txt = $('#summaryOutput').textContent; try { await navigator.clipboard.writeText(txt); alert('Summary copied.'); } catch(e) { alert('Copy failed. You can select and copy the text manually.'); } }
+function clearResponses() { if (!confirm('Clear all typed responses on this page? This cannot be undone.')) return; $all('textarea,input[type="text"]').forEach(el => el.value = ''); $all('select').forEach(el => el.selectedIndex = 0); $all('.pill').forEach(el => el.classList.remove('active')); $('#selectedFoundation').value = ''; $('#rawCapacity').value = 70; $('#permittedExpression').value = 45; updateGap(); $('#summaryOutput').textContent = 'Click “Generate Reflection Summary” to assemble your notes here.'; }
+function buildVisuals() { const grid = $('#visualGrid'); visualAssets.forEach((v, idx) => { const card = document.createElement('div'); card.className = 'card vcard'; const img = document.createElement('img'); img.src = v.src; img.alt = v.title; img.addEventListener('click', () => openModal(v.src, v.title)); const h = document.createElement('h3'); h.textContent = v.title; const use = document.createElement('p'); use.className = 'small'; use.textContent = v.use; const p = document.createElement('p'); p.textContent = v.prompt; card.append(img, h, use, p); grid.appendChild(card); }); }
+function openModal(src, title) { $('#modalImg').src = src; $('#modalTitle').textContent = title; $('#modal').classList.add('open'); }
+function closeModal() { $('#modal').classList.remove('open'); $('#modalImg').src = ''; }
+function init() { $all('.tab').forEach(btn => btn.addEventListener('click', () => setActive(btn.dataset.target))); $all('#foundationPills .pill').forEach(btn => btn.addEventListener('click', () => { $all('#foundationPills .pill').forEach(b => b.classList.remove('active')); btn.classList.add('active'); $('#selectedFoundation').value = btn.dataset.foundation; })); $('#rawCapacity').addEventListener('input', updateGap); $('#permittedExpression').addEventListener('input', updateGap); $('#generateBtn').addEventListener('click', generateSummary); $('#copyBtn').addEventListener('click', copySummary); $('#exportBtn').addEventListener('click', downloadNavigatorExport); $('#clearBtn').addEventListener('click', clearResponses); $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); }); $('#modalClose').addEventListener('click', closeModal); buildVisuals(); updateGap(); }
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
